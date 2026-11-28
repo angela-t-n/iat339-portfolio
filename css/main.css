@@ -275,9 +275,40 @@ a:active {
   left: 0;
 }
 
-.image-link-a:hover {
+.image-link-a:hover .image-link-a:focus-visible,
+.image-link-a:focus {
   border: 1.5px solid var(--an-red-500);
   border-radius: 16px;
+}
+
+/*
+  Affects the image only when the link is hovered on,
+  and not just the image itself!
+*/
+.image-link-a:hover .image-link-img,
+.image-link-a:focus-visible .image-link-img,
+.image-link-a:focus .image-link-img {
+  transform: scale(0.95);
+}
+
+/*MARK:>logo img*/
+.logo-link-a {
+  cursor: pointer;
+
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 1rem;
+  padding: 1px;
+}
+
+.logo-link-a:hover,
+.logo-link-a:focus-visible,
+.logo-link-a:focus {
+  display: inline-flex;
+  background-color: var(--an-magenta-800);
+  justify-content: center;
+  align-items: center;
 }
 
 /*MARK:>img migth as well*/
@@ -293,13 +324,6 @@ a:active {
   transition: var(--transition-duration);
 }
 
-/*
-  Affects the image only when the link is hovered on,
-  and not just the image itself!
-*/
-.image-link-a:hover .image-link-img {
-  transform: scale(0.95);
-}
 /*#endregion*/
 /*#endregion*/
 

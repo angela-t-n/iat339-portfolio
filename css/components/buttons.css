@@ -41,6 +41,7 @@
   background-color: var(--an-magenta-800);
   color: var(--an-purple-100);
   text-decoration: none;
+  border-radius: 50rem;
 }
 
 .base-button:active {

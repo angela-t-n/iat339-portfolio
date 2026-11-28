@@ -13,7 +13,8 @@
   color: var(--an-purple-200);
 }
 
-.hero h1 {
+.hero h1,
+.hero .h1-visual-styling {
   font-size: 5rem;
 }
 
@@ -73,7 +74,7 @@
   background-color: var(--an-red-900);
 }
 
-.visibility-hidden {
+.visually-hidden {
   display: none;
 }
 

@@ -19,10 +19,6 @@
   flex-wrap: wrap;
 }
 
-.gap-24 {
-  gap: 24px;
-}
-
 /* page stuff */
 .min-viewport {
   /* to "reveal" the footer at the end*/
