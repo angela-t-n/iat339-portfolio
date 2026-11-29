@@ -50,12 +50,69 @@
   padding: 0.5rem 2rem;
 }
 
+/* for other images if needed*/
+.hero .hero-img {
+  position: absolute;
+  object-fit: cover;
+  object-position: center;
+
+  inset: 0;
+
+  height: 100%;
+  width: 100%;
+
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero .hero-img-pattern {
+  position: absolute;
+  object-fit: cover;
+  object-position: center;
+
+  /* i liked how it looked at max screen width */
+  width: 2000px;
+  height: 1500px;
+
+  /* perfectly center it */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero p {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1,
+.hero .h1-visual-styling {
+  font-size: 5rem;
+}
+
+@media (max-width: 1000px) {
+  .hero h1,
+  .hero .h1-visual-styling {
+    font-size: 3.5rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .hero h1,
+  .hero .h1-visual-styling {
+    font-size: 3rem;
+  }
+}
+
 /*
   MARK: Sections
 */
 .content-section {
   justify-content: center;
-  padding: 2rem;
+  padding: 3rem 2rem;
   min-height: 30rem;
   gap: 24px;
 

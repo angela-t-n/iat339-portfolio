@@ -13,11 +13,6 @@
   color: var(--an-purple-200);
 }
 
-.hero h1,
-.hero .h1-visual-styling {
-  font-size: 5rem;
-}
-
 .gap-8 {
   gap: 8px;
 }
@@ -80,4 +75,9 @@
 
 .text-center {
   text-align: center;
+}
+
+.remove-text-surround-space {
+  margin: 0;
+  padding: 0;
 }
