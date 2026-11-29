@@ -35,6 +35,16 @@
   gap: 24px;
 }
 
+@media (max-width: 800px) {
+  .main-nav-pages {
+    gap: 4px;
+  }
+
+  .main-nav-pages .base-button {
+    padding: 12px;
+  }
+}
+
 /* 
   MARK: Footer  
 
