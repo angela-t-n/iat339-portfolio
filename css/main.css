@@ -1,6 +1,6 @@
-@import url("./colours.css");
+@import url("./colours-and-vars.css");
 @import url("./fonts.css");
-@import url("./guides.css");
+@import url("./guides-sections-grids.css");
 
 @import url("./components/svg-masks.css");
 @import url("./components/buttons.css");
