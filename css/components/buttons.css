@@ -200,4 +200,16 @@
   padding: 16px 18px;
   font-size: 1rem;
 }
+
+/* 
+  tbh, if the screen is small enough, 
+  should just make all buttons the same as short
+*/
+@media (max-width: 650px) {
+  .base-button {
+    min-height: 0px;
+    padding: 16px 18px;
+    font-size: 1rem;
+  }
+}
 /*#endregion - buttons*/

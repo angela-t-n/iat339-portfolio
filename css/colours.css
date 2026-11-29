@@ -6,6 +6,12 @@
   /* root variables */
   --transition-duration: 0.2s;
 
+  /* nvm these don't work, but will be left here as reference*/
+  --an-screen-l: 1000px;
+  --an-screen-m: 800px;
+  --an-screen-s: 650px;
+  --an-screen-xs: 450px;
+
   /* 
     colour variables
     

@@ -87,12 +87,93 @@
 } */
 
 @media (max-width: 800px) {
-  .main-footer {
+  .footer-wrapper {
     flex-direction: column;
     gap: 1.5rem;
   }
 
   .footer-left {
     align-items: center;
+  }
+
+  .footer-right .base-button {
+    /* same styling as short button */
+    min-height: 0px;
+    padding: 16px 18px;
+    font-size: 1rem;
+  }
+}
+
+/*MARK: Sub Nav
+only shows up if enough screen real estate :)
+*/
+.sub-nav {
+  position: fixed;
+  z-index: 99;
+
+  top: 5.5rem;
+  right: 0;
+  bottom: 1rem;
+
+  width: fit-content;
+  padding-right: 1rem;
+}
+
+.sub-nav-items {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  /* 
+    starting position of items are calculated through javascript!
+    falls back to being on top with a gap of 1rem if script fails
+    or scripts are disabled.
+  */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.sub-nav-item {
+  /* 
+    starting position is calculated through javascript!
+    falls back to being on top with a gap of 1rem if script fails
+    or scripts are disabled.
+  */
+  position: unset;
+  right: 0;
+  transition: top 0.5s ease-in-out;
+
+  font-family: "Chakra_Petch", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: var(--an-black-200);
+
+  white-space: nowrap;
+
+  /*https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter*/
+  backdrop-filter: blur(8px);
+  border-radius: 50rem;
+  padding: 0.25rem 0.75rem;
+
+  /*https://stackoverflow.com/questions/40010597/how-do-i-apply-opacity-to-a-css-color-variable*/
+  background: rgba(var(--an-purple-800), 0.3);
+}
+
+.sub-nav-go-top {
+  font-weight: 700;
+}
+
+.sub-nav-up {
+  /* i quickly made that logo myself in figma */
+  width: 13px;
+  height: auto;
+}
+
+@media (max-width: 800px) {
+  .sub-nav {
+    display: none;
   }
 }
