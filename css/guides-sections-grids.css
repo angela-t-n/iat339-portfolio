@@ -35,6 +35,7 @@
 */
 .hero {
   position: relative;
+  overflow: hidden;
   min-height: 30rem;
   max-height: 80vh;
   background-color: var(--an-purple-800);
