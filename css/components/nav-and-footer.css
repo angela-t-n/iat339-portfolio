@@ -35,6 +35,15 @@
   gap: 24px;
 }
 
+.nav-logo {
+  width: auto;
+  height: 24px;
+}
+
+.main-nav-logo {
+  padding: 8px 14px;
+}
+
 @media (max-width: 800px) {
   .main-nav-pages {
     gap: 4px;
@@ -42,6 +51,11 @@
 
   .main-nav-pages .base-button {
     padding: 12px;
+  }
+
+  .nav-logo {
+    width: auto;
+    height: 20px;
   }
 }
 
