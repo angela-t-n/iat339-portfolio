@@ -15,6 +15,14 @@
   gap: 4px;
 }
 
+.flex-justify-center {
+  justify-content: center;
+}
+
+.flex-align-center {
+  align-items: center;
+}
+
 .wrap {
   flex-wrap: wrap;
 }
