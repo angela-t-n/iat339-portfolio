@@ -38,6 +38,57 @@
   min-height: 100vh;
 }
 
+/* MARK:>img and text side by side */
+.img-fulltext {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: center;
+  gap: 20px;
+}
+
+/* overrides for those grids */
+.auto-auto {
+  grid-template-columns: auto auto;
+}
+
+.onefr-onefr {
+  grid-template-columns: 1fr 1fr;
+}
+
+.onefr-3fr {
+  grid-template-columns: 1fr 3fr;
+}
+
+/* reverses it without changing the "mobile" ver */
+.img-fulltext.reversed {
+  grid-template-columns: 2fr 1fr;
+}
+
+.img-fulltext.reversed > :first-child {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.img-fulltext.reversed > :last-child {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+@media (max-width: 800px) {
+  /* stacks on top of each other instead at smaller sizes
+    it'll kinda read like an article
+  */
+  .img-fulltext,
+  .img-fulltext.reversed {
+    grid-template-columns: auto;
+    grid-template-rows: auto auto;
+    align-items: start;
+    justify-items: center;
+
+    gap: 16px;
+  }
+}
+
 /*
   MARK: Hero
 */
@@ -140,24 +191,6 @@
 }
 
 /* MARK:> grid sectins */
-.section-1-1-1 {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 24px;
-}
-
-@media (max-width: 1000px) {
-  .section-1-1-1 {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto 1fr;
-  }
-}
-
-@media (max-width: 650px) {
-  .section-1-1-1 {
-    grid-template-columns: 1fr;
-  }
-}
 
 /* a sub item of a section */
 .section-item {
@@ -182,12 +215,34 @@
 @media (max-width: 1000px) {
   .section-1-1-1 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    align-items: center;
+    justify-items: center;
+  }
+
+  /* make the last item span the entire width*/
+  .section-1-1-1 > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  /* matches the exact width of 1 column from above 
+  but tbh, only if it's "fixed-width" as a sub class
+  cuz the stretching could be useful for images!
+  */
+  .section-1-1-1.fixed-width-col3 > :nth-child(3) {
+    width: calc((100% - 24px) / 2);
   }
 }
 
-@media (max-width: 650px) {
+@media (max-width: 700px) {
   .section-1-1-1 {
     grid-template-columns: 1fr;
+  }
+
+  /* reset everythign that was done to this previously */
+  .section-1-1-1 > :nth-child(3) {
+    grid-column: auto;
+    width: auto;
   }
 }
 
@@ -236,8 +291,8 @@
 }
 
 /* force consistent image dimensions */
-.section-item .image-in-box {
+/* .section-item .image-in-box {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-}
+} */

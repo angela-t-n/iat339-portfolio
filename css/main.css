@@ -318,12 +318,19 @@ a:active {
   width: 100%;
 
   max-height: 500px;
-  height: auto;
+  height: 100%;
 
   object-fit: cover;
   transition: var(--transition-duration);
 }
 
+.image-in-box.uncap-width {
+  max-width: 100%;
+}
+
+.image-in-box.uncap-heght {
+  max-height: 100%;
+}
 /*#endregion*/
 /*#endregion*/
 

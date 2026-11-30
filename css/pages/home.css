@@ -1,0 +1,27 @@
+.header-img-text {
+  display: grid;
+  grid-template-columns: auto 2fr;
+  align-items: last baseline;
+  gap: 20px;
+}
+
+.header-img-text > * {
+  /* minimizes any font padding at the end*/
+  padding: 0;
+  margin: 0;
+}
+
+@media (max-width: 650px) {
+  /* 
+    didn't like the break there, idk how i came up with this
+    but it made sense in my head and worked!? wahoo!
+  */
+  .header-img-text > * > .toggle-break {
+    display: none;
+  }
+
+  .header-img-text {
+    grid-template-columns: auto;
+    grid-template-rows: auto auto;
+  }
+}
