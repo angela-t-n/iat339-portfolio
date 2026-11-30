@@ -102,56 +102,103 @@
                 id="description"
                 class="content-section flex-column purple-850-bg"
             >
-                <h2>Fill in Info!</h2>
-                <p>
-                    This is a skeleton template page for adding in projects
-                    <br><br>
+                <h2>About This Project:</h2>
 
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Proin eu est sed neque semper cursus. Maecenas porttitor
-                    velit at lorem finibus ultricies. Cras vel enim nisi.
-                    Aliquam quis augue sit amet mauris elementum vestibulum.
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Proin eu est sed neque semper cursus. Maecenas porttitor
-                    velit at lorem finibus ultricies. Cras vel enim nisi.
-                    Aliquam quis augue sit amet mauris elementum vestibulum.
-                </p>
+                <div class="img-fulltext onefr-3fr">
+                    <img
+                        class="image-in-box"
+                        alt="2D virtual plushie standing on a laptop using augmented reality"
+                        src="../img/securitycam/project_final.jpg"
+                    >
+
+                    <div class="flex-column gap-16">
+                        <p>
+                            In a group of 3, we created a modular home security
+                            camera system!
+                        </p>
+
+                        <p>
+                            We wanted to come up with a practical, but modular
+                            project idea which would allow each of us to bring
+                            in our own creative freedom. Somehow in talking, we
+                            decided to create a porch defense system which was
+                            simplified into just a security camera system due to
+                            the course's timeline.
+                        </p>
+
+                        <p>
+                            Ideally, using this security camera base, one could
+                            then program modules in and build their dream porch
+                            defense! You could add in face detection into the
+                            camera, a rock thrower to scare away thieves, and so
+                            on!
+                        </p>
+
+                        <p>
+                            This project demonstrates the requirements of
+                            CMPT433: Embedded Systems, utilizing the course
+                            materials plus extra components that needed to be
+                            self-taught.
+                        </p>
+                    </div>
+                </div>
             </div>
 
             <div id="planning" class="content-section flex-column">
                 <h2>1. Planning & Design</h2>
                 <div class="flex-column gap-24">
-                    <p>
-                        This is a skeleton template page for adding in projects
-                        <br><br>
-
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                        Proin eu est sed neque semper cursus. Maecenas porttitor
-                        velit at lorem finibus ultricies. Cras vel enim nisi.
-                        Aliquam quis augue sit amet mauris elementum vestibulum.
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                        Proin eu est sed neque semper cursus. Maecenas porttitor
-                        velit at lorem finibus ultricies. Cras vel enim nisi.
-                        Aliquam quis augue sit amet mauris elementum vestibulum.
-                    </p>
-
-                    <div class="img-fulltext">
-                        <img
-                            class="image-in-box"
-                            alt="placeholder image"
-                            src="../img/cat-1.png"
-                        >
+                    <div class="flex-column gap-16">
+                        <p>
+                            The begining stages were spent on deciding what
+                            modules we should add to a home security system that
+                            would differentiate us from typical security
+                            cameras.
+                        </p>
 
                         <p>
-                            Lorem ipsum dolor sit amet, consectetur adipiscing
-                            elit. Proin eu est sed neque semper cursus. Maecenas
-                            porttitor velit at lorem finibus ultricies. Cras vel
-                            enim nisi. Aliquam quis augue sit amet mauris
-                            elementum vestibulum. Lorem ipsum dolor sit amet,
-                            consectetur adipiscing elit. Proin eu est sed neque
-                            semper cursus. Maecenas porttitor velit at lorem
-                            finibus ultricies.
+                            We came up with the idea of having the camera be
+                            able to tilt around, and shoot rocks at intruders!
+                            Of course, shooting rocks was an engineering
+                            nightmare as we had limited time to actually design
+                            a rock-shooting contraption. Instead, we pivoted
+                            towards more friendly modules. We included a
+                            temperature sensor, alarm system with bright lights
+                            and speaker output, the ability to disable alarms
+                            remotely using the local web server, and a remote
+                            control to tilt the camera.
                         </p>
+
+                        <p>Personally, I worked on:</p>
+                        <ul>
+                            <li>
+                                The live camera feed code and commucation
+                                between camera and local server
+                            </li>
+                            <li>
+                                Camera mount and servo code to tilt the camera
+                                around
+                            </li>
+                            <li>Website and webserver communication</li>
+                        </ul>
+                        <p>
+                            I also heavily did DevOps and did the bulk of the
+                            GitHub merging for our group project. I actively
+                            assisted in my group member's questions and helped
+                            them along the way.
+                        </p>
+                    </div>
+                    <div class="img-fulltext onefr-onefr gap-8">
+                        <img
+                            class="image-in-box uncap-width"
+                            src="../img/securitycam/design_plan.png"
+                            alt="Mockup 1 of Security Camera Project"
+                        >
+
+                        <img
+                            class="image-in-box uncap-width"
+                            src="../img/securitycam/website_wireframe.png"
+                            alt="Mockup 1 of Security Camera Project"
+                        >
                     </div>
                 </div>
             </div>
@@ -162,68 +209,95 @@
             >
                 <h2>2. Development</h2>
                 <p>
-                    This is a skeleton template page for adding in projects
-                    <br><br>
+                    The hardware was built with a Beagley-AI board, with various
+                    I2C and PWM sensors or motors. We also had an Arduino
+                    micro-controller to serve as a bluetooth tilt remote using
+                    the gyroscope. The entire project was coded in C, on Debian
+                    12 through WSL. Parts of the GPIO communication also
+                    required some simple firmware compilation.
+                </p>
 
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Proin eu est sed neque semper cursus. Maecenas porttitor
-                    velit at lorem finibus ultricies. Cras vel enim nisi.
-                    Aliquam quis augue sit amet mauris elementum vestibulum.
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Proin eu est sed neque semper cursus. Maecenas porttitor
-                    velit at lorem finibus ultricies. Cras vel enim nisi.
-                    Aliquam quis augue sit amet mauris elementum vestibulum.
+                <p>
+                    Problem 1: The bluetooth was not working due to proprietary
+                    restrictions. <br>Solution: I made a backup plan where the
+                    website and server can communicate with the board and tilt
+                    the camera without the remote. The website initially was
+                    supposed to only have the camera feed and temperature
+                    detected by the sensor. In the end, the bluetooth worked by
+                    using a bypass through an ASUS bluetooth dongle.
+                </p>
+                <p>
+                    Problem 2: the Logitech camera had to be mounted to the
+                    metal plate without damaging either items, as they were
+                    borrowed Solution: with permission from the professor, I
+                    removed the backing mount of the camera and secured it to
+                    the metal plate with rubber bands and foam padding. Was an
+                    unexpected issue, but it was fun coming up with ways to
+                    mount it without screws or glue, using what I had.
+                </p>
+                <p>
+                    Problem 3: how do we package this nicely for presentation
+                    day? Solution: I carefully carved out a tissue box and taped
+                    the dangling modules onto it. I also had to do
+                    wire-management and tape the wires onto the box so that it'd
+                    stay connected to the board's ports or the breadboard.
                 </p>
             </div>
 
             <div id="results" class="content-section flex-column">
                 <h2>3. Results!</h2>
-                <p>
-                    This is a skeleton template page for adding in projects
-                    <br><br>
 
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Proin eu est sed neque semper cursus. Maecenas porttitor
-                    velit at lorem finibus ultricies. Cras vel enim nisi.
-                    Aliquam quis augue sit amet mauris elementum vestibulum.
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Proin eu est sed neque semper cursus. Maecenas porttitor
-                    velit at lorem finibus ultricies. Cras vel enim nisi.
-                    Aliquam quis augue sit amet mauris elementum vestibulum.
-                </p>
+                <div class="flex-column gap-0">
+                    <p>
+                        After <i>neatly</i> tucking everything into an empty
+                        tissue box, we had our base security camera working!
+                        While we didn't get every single feature we dreamed of
+                        done, just this tissue box filled with the basic
+                        components showed how much effort it takes to create an
+                        entire embedded system from scratch.
+                    </p>
+                    <p>
+                        I learned how to program various components using C, and
+                        even create simple firmware for some! I learned how to
+                        utilize WSL effectively on Visual Studio Code, as well
+                        as how to connect a device to my computer and program it
+                        both wired and wirelessly using SSH.
+                    </p>
+                </div>
+
+                <div class="flex-column gap-0">
+                    <p class="h4-visual-styling">Features Accomplished:</p>
+                    <ol>
+                        <li>
+                            Live Camera Feed: Streams at a solid 60 FPS using
+                            FFMPEG codec and MJPG Streamer
+                        </li>
+                        <li>
+                            180 Degree Horizontal Servo: Wide range view for the
+                            camera. Servos used PWM to determine how far it
+                            needs to turn
+                        </li>
+                        <li>
+                            Temperature Sensor: Detects the curent room temp.
+                            Demonstrates use of I2C devices
+                        </li>
+                        <li>
+                            Bluetooth Remote Control: Uses an Arduino Nano to
+                            communicate to the main device. Utilizes the
+                            on-board gyroscope sensor to communicate how far the
+                            servo should turn
+                        </li>
+                    </ol>
+                </div>
             </div>
 
             <div id="gallery" class="content-section flex-column red-900-bg">
                 <h2>✦ Gallery ✦</h2>
-                <p>
-                    This is a skeleton template page for adding in projects
-                    <br><br>
-
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Proin eu est sed neque semper cursus. Maecenas porttitor
-                    velit at lorem finibus ultricies. Cras vel enim nisi.
-                    Aliquam quis augue sit amet mauris elementum vestibulum.
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Proin eu est sed neque semper cursus. Maecenas porttitor
-                    velit at lorem finibus ultricies. Cras vel enim nisi.
-                    Aliquam quis augue sit amet mauris elementum vestibulum.
-                </p>
-
-                <div class="section-1-1-1">
+                <div class="flex-row flex-justify-center">
                     <img
-                        class="image-in-box"
-                        alt="placeholder image"
-                        src="../img/cat-1.png"
-                    >
-                    <img
-                        class="image-in-box"
-                        alt="placeholder image"
-                        src="../img/cat-1.png"
-                    >
-                    <img
-                        class="image-in-box"
-                        alt="placeholder image"
-                        src="../img/cat-1.png"
+                        class="image-in-box uncap-height"
+                        alt="Result of Security Camera Project"
+                        src="../img/securitycam/final.png"
                     >
                 </div>
             </div>
