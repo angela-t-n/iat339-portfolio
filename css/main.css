@@ -21,6 +21,12 @@
 
 html {
   scroll-behavior: smooth;
+
+  /*
+  didn't like the default overscroll behavior with my trackpad
+  https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overscroll-behavior#description
+  */
+  overscroll-behavior: none;
 }
 
 *:focus-visible {
@@ -31,6 +37,7 @@ html {
 }
 
 body {
+  overscroll-behavior: none;
   margin: 0;
   font-family: "Huninn", sans-serif;
   font-style: normal;
