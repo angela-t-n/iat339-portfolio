@@ -2,3 +2,51 @@
     https://www.w3schools.com/howto/howto_css_modal_images.asp
     https://cassidoo.co/post/html-dialog-on-image-click/ 
 */
+
+.clickable-img {
+  display: inline-flex;
+  position: relative;
+  border: 1.5px solid var(--an-purple-500);
+  border-radius: 8px;
+  transition: var(--transition-duration);
+
+  max-width: fit-content;
+  cursor: zoom-in;
+}
+
+/* psuedo elements to put in the corner of the img
+*/
+.clickable-img::before,
+.clickable-img::after {
+  position: absolute;
+  padding: 8px;
+  z-index: 1;
+}
+
+.clickable-img::before {
+  content: "🟄✦➜]";
+  top: 0;
+  right: 0;
+}
+
+.clickable-img::after {
+  content: "✦🟄";
+  bottom: 0;
+  left: 0;
+}
+
+.clickable-img:hover .clickable-img:focus-visible,
+.clickable-img:focus {
+  border: 1.5px solid var(--an-red-500);
+  border-radius: 16px;
+}
+
+/*
+  Affects the image only when the link is hovered on,
+  and not just the image itself!
+*/
+.clickable-img:hover .image-link-img,
+.clickable-img:focus-visible .image-link-img,
+.clickable-img:focus .image-link-img {
+  transform: scale(0.95);
+}
