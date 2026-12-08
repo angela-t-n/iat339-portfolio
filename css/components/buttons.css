@@ -33,6 +33,9 @@
 
   background-color: var(--an-purple-700);
   color: var(--an-white-fff);
+
+  /* seems to interact better with the keyboard */
+  scroll-margin-top: 5rem;
 }
 
 .base-button:hover,
