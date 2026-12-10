@@ -374,7 +374,7 @@ ul li::marker {
 /*MARK: Chips*/
 /*#region*/
 .chip {
-  padding: 0.1em 1em;
+  padding: 0.1rem 1rem;
   color: var(--an-black-000);
   border-radius: 50rem;
 
@@ -386,7 +386,15 @@ ul li::marker {
 .chip > * {
   font-family: "Cascadia_Code";
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
+}
+
+.small-chip {
+  padding: 0.1rem 0.75rem;
+}
+
+.small-chip > * {
+  font-size: 0.75rem;
 }
 
 .cm::before {

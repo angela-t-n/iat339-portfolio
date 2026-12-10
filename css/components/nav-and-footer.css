@@ -178,7 +178,7 @@ only shows up if enough screen real estate :)
   white-space: nowrap;
 
   /*https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter*/
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(5.5px);
   border-radius: 50rem;
   padding: 0.25rem 0.75rem;
 
