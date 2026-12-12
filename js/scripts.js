@@ -76,6 +76,8 @@ updateSubNav();
 /**
  * MARK: Image Dialog
  * Reference: https://cassidoo.co/post/html-dialog-on-image-click/
+ * 
+ * essentially spawns in a dialog modal with the image that was clicked on and a close button
  */
 
 // I made some modification where the dialog can be opened regardless
