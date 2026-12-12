@@ -67,7 +67,7 @@
 }
 
 @media (max-width: 370px) {
-  .star-mark::before {
+  .main-nav .star-mark::before {
     display: none;
   }
 
@@ -140,7 +140,7 @@
   .footer-right .base-button {
     /* same styling as short button */
     min-height: 0px;
-    padding: 16px 18px;
+    padding: 12px 16px;
     font-size: 1rem;
   }
 }

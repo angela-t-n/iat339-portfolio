@@ -1,17 +1,19 @@
+@import url("../colours-and-vars.css");
 /*
     https://www.w3schools.com/howto/howto_css_modal_images.asp
-    https://cassidoo.co/post/html-dialog-on-image-click/ 
+    https://cassidoo.co/post/html-dialog-on-image-click/ this one is better
 */
 
 .clickable-img {
   display: inline-flex;
   position: relative;
   border: 1.5px solid var(--an-purple-500);
-  border-radius: 8px;
+  border-radius: 4px;
   transition: var(--transition-duration);
 
   max-width: fit-content;
   cursor: zoom-in;
+  overflow: hidden;
 }
 
 /* psuedo elements to put in the corner of the img
@@ -25,6 +27,8 @@
 
 .clickable-img::before {
   content: "⛶";
+  font-weight: 600;
+  color: var(--an-purple-500);
   top: 0;
   right: 0;
 }
@@ -39,8 +43,83 @@
   Affects the image only when the link is hovered on,
   and not just the image itself!
 */
-.clickable-img:hover .image-link-img,
-.clickable-img:focus-visible .image-link-img,
-.clickable-img:focus .image-link-img {
-  transform: scale(0.95);
+.clickable-img:hover img,
+.clickable-img:focus-visible img,
+.clickable-img:focus img {
+  transform: scale(0.97);
+}
+
+/*
+    Dialog that appears when an image is clicked
+    Reference: https://cassidoo.co/post/html-dialog-on-image-click/
+*/
+.img-dialog {
+  box-sizing: border-box;
+
+  border-radius: 0.5rem;
+  border: 1.5px solid var(--an-purple-500);
+  background: var(--an-white-200);
+
+  /*  numbers obtained through a lot of trial and error */
+  width: fit-content;
+  height: fit-content;
+  max-width: 95vw;
+  max-height: 90vh;
+
+  /* turns out that has to be in its own thing */
+  /* display: flex; */
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.7rem;
+}
+
+/* adds a blur to the contents behind it */
+.img-dialog::backdrop {
+  backdrop-filter: blur(2px);
+}
+
+/* modified to force the button to overlap with the image*/
+.img-dialog img {
+  display: block;
+
+  /* numbers obtained through a lot of trial and error */
+  height: auto;
+
+  /* clamp it down to size */
+  max-width: calc(95vw - 2rem);
+  max-height: calc(90vh - 4rem);
+
+  object-fit: contain;
+}
+
+/* set the button to be positioned absolute to the image */
+.img-dialog .img-dialog-close {
+  flex: 0 0 auto;
+  align-self: flex-end;
+
+  cursor: pointer;
+  padding: 3px 7px;
+  border-radius: 0.75rem;
+  min-height: 0;
+
+  color: var(--an-black-000);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* animate the process of opening the dialog */
+.img-dialog[open] {
+  display: flex;
+  animation: dialog-fade-in 0.1s ease-in-out;
+}
+
+@keyframes dialog-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }

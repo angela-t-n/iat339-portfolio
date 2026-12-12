@@ -72,3 +72,64 @@ function updateSubNav() {
 window.addEventListener("scroll", updateSubNav);
 window.addEventListener("resize", updateSubNav);
 updateSubNav();
+
+/**
+ * MARK: Image Dialog
+ * Reference: https://cassidoo.co/post/html-dialog-on-image-click/
+ */
+
+// I made some modification where the dialog can be opened regardless
+// of device type.
+function setupAndSpawnImgDialog() {
+  // select the images that are clickable, strutured as <div> <img> </div>
+  const images = document.querySelectorAll(".clickable-img img");
+
+  // this part creates the dialog modal, but I will use a class to style it too
+  const dialog = document.createElement("dialog");
+  dialog.classList.add("img-dialog");
+
+  // inside of this, we need to add an img and a button to close
+  // image that expands out
+  const img = document.createElement("img");
+  
+  // close button
+  const close = document.createElement("button");
+  close.classList.add("base-button");
+  close.classList.add("border-button");
+  close.classList.add("img-dialog-close");
+  close.textContent = "✖";
+  close.addEventListener("click", () => dialog.close());
+
+  // adds in the items into the dialog body
+  dialog.appendChild(close);
+  dialog.appendChild(img);
+
+  // adds the dialog object into the html body
+  document.body.appendChild(dialog);
+
+  // this is where the magic happens!!
+  // for every clickable image in this page, add an event listener to spawn the dialog modal
+  images.forEach((image) => {
+    image.addEventListener("click", () => {
+      img.src = image.src;
+      img.alt = image.alt;
+
+      // spawns in the dialog modal
+      dialog.showModal();
+    });
+  });
+
+  // close the dialog when clicking outside of it always
+  dialog.addEventListener("click", (event) => {
+    const dialogDimensions = dialog.getBoundingClientRect();
+    if (
+      event.clientX < dialogDimensions.left ||
+      event.clientX > dialogDimensions.right ||
+      event.clientY < dialogDimensions.top ||
+      event.clientY > dialogDimensions.bottom
+    ) {
+      dialog.close();
+    }
+  });
+}
+setupAndSpawnImgDialog();
