@@ -127,7 +127,7 @@
   color: var(--an-white-300);
 } */
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .footer-wrapper {
     flex-direction: column;
     gap: 1.5rem;
@@ -136,12 +136,25 @@
   .footer-left {
     align-items: center;
   }
+}
 
+@media (max-width: 780px) {
   .footer-right .base-button {
     /* same styling as short button */
     min-height: 0px;
     padding: 12px 16px;
     font-size: 1rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .footer-right .star-mark::before {
+    display: none;
+  }
+
+  .footer-right .base-button {
+    padding: 10px 12px;
+    text-align: center;
   }
 }
 
