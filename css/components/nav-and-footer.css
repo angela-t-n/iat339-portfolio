@@ -59,6 +59,23 @@
   }
 }
 
+@media (max-width: 480px) {
+  .main-nav {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 370px) {
+  .star-mark::before {
+    display: none;
+  }
+
+  .main-nav-pages .base-button {
+    padding: 10px;
+  }
+}
+
 /* 
   MARK: Footer  
 

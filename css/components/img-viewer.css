@@ -24,15 +24,9 @@
 }
 
 .clickable-img::before {
-  content: "🟄✦➜]";
+  content: "⛶";
   top: 0;
   right: 0;
-}
-
-.clickable-img::after {
-  content: "✦🟄";
-  bottom: 0;
-  left: 0;
 }
 
 .clickable-img:hover .clickable-img:focus-visible,
