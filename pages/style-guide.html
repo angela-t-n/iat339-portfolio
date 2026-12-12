@@ -25,23 +25,17 @@
     <h1 class="trim-override">IAT 339 - P03 Portfolio</h1>
     <p>A style guide by Angela Nguyen for IAT 339, Fall 2026.</p>
     <p>🟄✦ ⊹⁺ =/ᐠ • ㅅ •マ= Ⳋ ⁺⊹ ✦🟄</p>
-    <div>
-      <nav>
-        <p>
-          <a href="style-guide.html">Style Guide</a>
-          <a href="#interactive_elements">Interactive Elements</a>
-          <a href="#text_elements">Text Elements</a>
-          <a href="#combined_elements">Combined Elements</a>
-          <a href="#form_elements">Form Elements (if needed)</a>
-        </p>
+    <div class="flex-column gap-16">
+      <nav class="flex-row gap-16">
+        <a href="style-guide.html">Style Guide</a>
+        <a href="#interactive_elements">Interactive Elements</a>
+        <a href="#text_elements">Text Elements</a>
+        <a href="#combined_elements">Combined Elements</a>
       </nav>
 
-      <nav>
-        <p>
-          <a href="#branding">Branding</a>
-          <a href="#Citations">Citations</a>
-          <a href="index.html">Home Page</a>
-        </p>
+      <nav class="flex-row gap-16">
+        <a href="#citations">Citations</a>
+        <a href="index.html">Home Page</a>
       </nav>
     </div>
 
@@ -148,6 +142,36 @@
     alt="Doodle of a smiling cat"
   &gt;
 &lt;/a&gt;
+            </code>
+          </pre>
+        </div>
+      </section>
+
+      <section>
+        <h2>🟄 Clickable Modal Image ✦🟄-</h2>
+
+        <div class="clickable-img">
+          <img
+            class="image-link-img"
+            src="../img/cat-1.png"
+            alt="Doodle of a smiling cat"
+          >
+        </div>
+
+        <div class="showcase-section">
+          <h3>× CSS selector:</h3>
+          <p>a, img, image-link-a, image-link-img</p>
+
+          <h3>Sample code:</h3>
+          <pre>
+            <code>
+&lt;div class="clickable-img"&gt;
+  &lt;img
+    class="image-link-img"
+    src="../img/cat-1.png"
+    alt="Doodle of a smiling cat"
+  &gt;
+&lt;/div&gt;
             </code>
           </pre>
         </div>
@@ -744,14 +768,17 @@
       </p>
 
       <section>
-        <h2 id="#nav-example">🟄 Main Navigation ✦🟄-</h2>
+        <h2 id="nav-example">🟄 Main Navigation ✦🟄-</h2>
 
         <nav class="main-nav flex-row">
           <a
             class="main-nav-logo base-button border-button star-mark nib-button lbr-button"
             href="#nav-example"
-            >Home</a
-          >
+            ><img
+              class="nav-logo"
+              alt="logo with initials of Angela Nguyen"
+              src="../img/logo-initials.svg"
+          ></a>
 
           <div class="main-nav-pages flex-row">
             <a
@@ -783,8 +810,14 @@
   &lt;a
     class="main-nav-logo base-button border-button star-mark nib-button lbr-button"
     href="#nav-example"
-    &gt;Home&lt;/a
-  &gt;
+    &gt;
+    &lt;img
+        class="nav-logo"
+        alt="logo with initials of Angela Nguyen"
+        src="../img/logo-initials.svg"
+    &gt;
+    
+  &lt;/a&gt;
 
   &lt;div class="main-nav-pages flex-row"&gt;
     &lt;a
@@ -810,9 +843,85 @@
       </section>
 
       <section>
+        <h2 id="sub-example">🟄 Sub Navigation ✦🟄-</h2>
+
+        <h3>This one is a little wonky to showcase</h3>
+        <p>
+          Check to the right of the screen on larger screens to see the sub nav.
+        </p>
+
+        <nav class="sub-nav">
+          <div class="sub-nav-items">
+            <a class="sub-nav-item sub-nav-go-top" href="#"
+              >✦
+              <svg
+                class="sub-nav-up"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="17"
+                fill="currentColor"
+                viewBox="0 0 16 17"
+              >
+                <path
+                  d="M2.24207 16.6201L7.99999 10.9332L13.7579 16.6201C14.2708 17.1266 15.1024 17.1266 15.6153 16.6201C16.1282 16.1135 16.1282 15.2922 15.6153 14.7856L8 7.26419L0.384679 14.7856C-0.128226 15.2922 -0.128226 16.1135 0.384679 16.6201C0.897584 17.1266 1.72917 17.1266 2.24207 16.6201Z"
+                />
+                <path
+                  d="M2.24208 9.35588L8 3.66896L13.7579 9.35587C14.2708 9.86245 15.1024 9.86245 15.6153 9.35587C16.1282 8.84929 16.1282 8.02796 15.6153 7.52138L8 0L0.384685 7.52139C-0.12822 8.02797 -0.12822 8.8493 0.384685 9.35588C0.897591 9.86245 1.72917 9.86245 2.24208 9.35588Z"
+                />
+              </svg>
+            </a>
+            <a class="sub-nav-item" href="#nav-example">Nav</a>
+            <a class="sub-nav-item" href="#sub-example">Sub Nav</a>
+            <a class="sub-nav-item" href="#footer-example">Footer</a>
+          </div>
+        </nav>
+
+        <div class="showcase-section">
+          <h3>× CSS selector:</h3>
+          <p>
+            .sub-nav, .sub-nav-items, .sub-nav-go-top, .sub-nav-up,
+            .sub-nav-item
+          </p>
+
+          <h3>Sample code:</h3>
+          <pre>
+            <code>
+&lt;nav class="sub-nav"&gt;
+    &lt;div class="sub-nav-items"&gt;
+        &lt;a class="sub-nav-item sub-nav-go-top" href="#"
+            &gt;✦
+            &lt;svg
+                class="sub-nav-up"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="17"
+                fill="currentColor"
+                viewBox="0 0 16 17"
+            &gt;
+                &lt;path
+                    d="M2.24207 16.6201L7.99999 10.9332L13.7579 16.6201C14.2708 17.1266 15.1024 17.1266 15.6153 16.6201C16.1282 16.1135 16.1282 15.2922 15.6153 14.7856L8 7.26419L0.384679 14.7856C-0.128226 15.2922 -0.128226 16.1135 0.384679 16.6201C0.897584 17.1266 1.72917 17.1266 2.24207 16.6201Z"
+                /&gt;
+                &lt;path
+                    d="M2.24208 9.35588L8 3.66896L13.7579 9.35587C14.2708 9.86245 15.1024 9.86245 15.6153 9.35587C16.1282 8.84929 16.1282 8.02796 15.6153 7.52138L8 0L0.384685 7.52139C-0.12822 8.02797 -0.12822 8.8493 0.384685 9.35588C0.897591 9.86245 1.72917 9.86245 2.24208 9.35588Z"
+                /&gt;
+            &lt;/svg&gt;
+        &lt;/a&gt;
+        &lt;a class="sub-nav-item" href="#description"&gt;Description&lt;/a&gt;
+        &lt;a class="sub-nav-item" href="#planning"&gt;Planning & Design&lt;/a&gt;
+        &lt;a class="sub-nav-item" href="#develop"&gt;Development&lt;/a&gt;
+        &lt;a class="sub-nav-item" href="#results"&gt;Results&lt;/a&gt;
+        &lt;a class="sub-nav-item" href="#gallery"&gt;Gallery&lt;/a&gt;
+    &lt;/div&gt;
+&lt;/nav&gt;
+            </code>
+          </pre>
+        </div>
+      </section>
+
+      <section>
         <h2>🟄 Footer ✦🟄-</h2>
 
-        <div class="main-footer">
+        <div id="footer-example" class="main-footer">
           <!-- cat accent section -->
           <div
             id="accent-section"
@@ -997,19 +1106,35 @@
       <section>
         <h2>🟄 Hero ✦🟄-</h2>
 
-        <div class="hero deco-border-bottom" headingoffset="1">
-          <h1>Lorem Ipsem</h1>
+        <div class="deco-border-bottom">
+          <div class="hero">
+            <img
+              class="hero-img-pattern"
+              src="../img/pattern-large.svg"
+              alt="array of patterns"
+            >
+
+            <p class="h1-visual-styling">✦ Lorem Ipsem ✦</p>
+          </div>
         </div>
 
         <div class="showcase-section">
           <h3>× CSS selector:</h3>
-          <p>.hero, .deco-border-bottom</p>
+          <p>.hero, .deco-border-bottom, .hero-img-pattern</p>
 
           <h3>Sample code:</h3>
           <pre>
             <code>
-&lt;div class="hero deco-border-bottom"&gt;
-  &lt;h1&gt;Lorem Ipsem&lt;/h1&gt;
+&lt;div class="deco-border-bottom"&gt;
+  &lt;div class="hero"&gt;
+    &lt;img
+      class="hero-img-pattern"
+      src="../img/pattern-large.svg"
+      alt="array of patterns"
+    &gt;
+
+    &lt;p class="h1-visual-styling"&gt;✦ Lorem Ipsem ✦&lt;/p&gt;
+  &lt;/div&gt;
 &lt;/div&gt;
             </code>
           </pre>
@@ -1092,8 +1217,101 @@
     </section>
     <!-- // COMBINED ELEMENTS SECTION -->
 
+    <!-- CITATIONS SECTION // -->
+    <section id="citations" headingoffset="1">
+      <h1 class="trim-override">❖ Citations ❖</h1>
+      <p class="Michroma subtitle-accent">✦❯❯❯ All the resources I used!</p>
+
+      <section>
+        <h2>🟄 Links & References ✦🟄-</h2>
+
+        <ul class="purple-marker">
+          <li>All visual art and images: Taken or drawn by me.</li>
+          <li>
+            Image Dialog Code Reference (which I modified for my usecase):
+            Cassidy Williams, 2025.
+            <a
+              href="https://cassidoo.co/post/html-dialog-on-image-click/"
+              target="_blank"
+              >[URL To Source]</a
+            >
+          </li>
+          <li>
+            GitHub and LinkedIn Logo: Font Awesome.
+            <a href="https://fontawesome.com/icons/packs/brands" target="_blank"
+              >[URL To Source]</a
+            >
+          </li>
+          <li>
+            Casadia Code Font: Aaron Bell, Mohamad Dakak, Viktoriya Grabowska,
+            Liron Lavi Turkenich, 2019.
+            <a
+              href="https://fonts.google.com/specimen/Cascadia+Code"
+              target="_blank"
+              >[URL To Source]</a
+            >
+          </li>
+          <li>
+            Chakra Petch: Cadson Demak, 2018.
+            <a
+              href="https://fonts.google.com/specimen/Chakra+Petch"
+              target="_blank"
+              >[URL To Source]</a
+            >
+          </li>
+          <li>
+            Fredoka: Milena Brandão, Hafontia, 2016.
+            <a href="https://fonts.google.com/specimen/Fredoka" target="_blank"
+              >[URL To Source]</a
+            >
+          </li>
+          <li>
+            Host Grotesk: Element Type, Doğukan Karapınar, İbrahim Kaçtıoğlu ,
+            2023.
+            <a
+              href="https://fonts.google.com/specimen/Host+Grotesk?preview.script=Latn"
+              target="_blank"
+              >[URL To Source]</a
+            >
+          </li>
+          <li>
+            Huninn: justfont, 2025.
+            <a href="https://fonts.google.com/specimen/Huninn" target="_blank"
+              >[URL To Source]</a
+            >
+          </li>
+          <li>
+            Kodchasan: Cadson Demak, 2018.
+            <a
+              href="https://fonts.google.com/specimen/Kodchasan"
+              target="_blank"
+              >[URL To Source]</a
+            >
+          </li>
+          <li>
+            Libre Barcode 128: Lasse Fister, 2017~2019.
+            <a
+              href="https://fonts.google.com/specimen/Libre+Barcode+128?preview.script=Latn"
+              target="_blank"
+              >[URL To Source]</a
+            >
+          </li>
+          <li>
+            Michroma: Vernon Adams, 2011.
+            <a
+              href="https://fonts.google.com/specimen/Michroma?preview.script=Latn"
+              target="_blank"
+              >[URL To Source]</a
+            >
+          </li>
+          <li>Code References: Mozilla Documentation, W3Schools</li>
+        </ul>
+      </section>
+    </section>
+    <!-- // CITATIONS SECTION -->
+
     <!-- TEMPLATE SECTION // -->
-    <section id="form_elements" headingoffset="1">
+    <section id="template_section" headingoffset="1">
       <h1 class="trim-override">❖ Template_Style_Guide_Title ❖</h1>
       <p class="Michroma subtitle-accent">
         ✦❯❯❯ To_make_creating_new_style_guide_sections_easier
