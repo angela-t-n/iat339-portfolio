@@ -5,7 +5,6 @@
 */
 
 .clickable-img {
-  display: inline-flex;
   position: relative;
   border: 1.5px solid var(--an-purple-500);
   border-radius: 4px;
